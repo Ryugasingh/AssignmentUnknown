@@ -6,18 +6,29 @@
 //
 
 import SwiftUI
+import FirebaseAuth
 
 struct ContentView: View {
+    @StateObject var authViewModel = AuthViewModel()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            if authViewModel.isSignedIn {
+                VStack {
+                    Text("Welcome, \(Auth.auth().currentUser?.email ?? "User")")
+                    Button("Sign Out") {
+                        authViewModel.signOut()
+                    }
+                    .foregroundColor(.red)
+                }
+            } else {
+                SignInView()
+                    .environmentObject(authViewModel)
+            }
         }
-        .padding()
     }
 }
+
 
 #Preview {
     ContentView()
